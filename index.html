@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon Pulse — Face Your Hidden Footprint</title>
+  <meta name="description" content="Discover your real-time carbon impact, visualize daily lifestyle choices in the carbon jar, calculate digital footprint shock, and pledge for a cleaner future.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating Background Glows -->
+  <div class="bg-glows">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+  </div>
+
+  <!-- SECTION 1: THE HOOK -->
+  <header class="hero-section" id="hero">
+    <div class="ticker-container">
+      <div class="ticker-label">Global CO₂ Emitted Since You Loaded This Page</div>
+      <div class="ticker-value" id="global-co2-counter">0.00</div>
+      <div class="ticker-unit">Tonnes of CO₂</div>
+    </div>
+    <h1 class="hero-title">You will emit carbon 47 times today before lunch.</h1>
+    <p class="hero-subtitle">Every click, bite, commute, and streaming minute leaves an invisible trace.</p>
+    <p class="hero-desc">We make carbon concrete. Tap through your average daily activities below to see how fast you fill the global jar.</p>
+    <a href="#lifestyle" class="btn-primary">
+      Measure Your Day
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+    </a>
+    <div class="scroll-indicator">
+      Scroll to explore
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+    </div>
+  </header>
+
+  <!-- SECTION 2: YOUR DAY & THE JAR -->
+  <section class="lifestyle-section" id="lifestyle">
+    <div class="container">
+      <div class="section-header">
+        <h2>Your Lifestyle Footprint</h2>
+        <p>Select the habits that match your typical day to fill the carbon jar. Watch it react in real time.</p>
+      </div>
+
+      <div class="lifestyle-layout">
+        <!-- Interactive Tiles Grid -->
+        <div class="tiles-grid">
+          
+          <!-- Commute Tile -->
+          <div class="tile-card glass-panel" data-category="commute" data-val="5.2" id="tile-commute">
+            <div>
+              <div class="tile-icon">🚗</div>
+              <h3 class="tile-title">Solo Commuting</h3>
+              <p>Driving alone to work or school in a fossil-fueled vehicle.</p>
+            </div>
+            <div class="tile-status">
+              <span>Status: <strong class="status-lbl">Selected</strong></span>
+              <span class="tile-impact">+5.2 kg CO₂</span>
+            </div>
+          </div>
+
+          <!-- Beef/Meal Tile -->
+          <div class="tile-card glass-panel" data-category="meals" data-val="4.8" id="tile-meals">
+            <div>
+              <div class="tile-icon">🥩</div>
+              <h3 class="tile-title">Meat-Heavy Meals</h3>
+              <p>Eating beef, dairy, or pork options during the day.</p>
+            </div>
+            <div class="tile-status">
+              <span>Status: <strong class="status-lbl">Selected</strong></span>
+              <span class="tile-impact">+4.8 kg CO₂</span>
+            </div>
+          </div>
+
+          <!-- Streaming Tile -->
+          <div class="tile-card glass-panel" data-category="screentime" data-val="1.5" id="tile-screentime">
+            <div>
+              <div class="tile-icon">🖥️</div>
+              <h3 class="tile-title">High-End Gaming</h3>
+              <p>Several hours of console or PC gaming at max graphic settings.</p>
+            </div>
+            <div class="tile-status">
+              <span>Status: <strong class="status-lbl">Selected</strong></span>
+              <span class="tile-impact">+1.5 kg CO₂</span>
+            </div>
+          </div>
+
+          <!-- Shopping Tile -->
+          <div class="tile-card glass-panel" data-category="shopping" data-val="9.5" id="tile-shopping">
+            <div>
+              <div class="tile-icon">🛍️</div>
+              <h3 class="tile-title">Fast Fashion Checkout</h3>
+              <p>Buying cheap synthetic clothing shipped express from overseas.</p>
+            </div>
+            <div class="tile-status">
+              <span>Status: <strong class="status-lbl">Selected</strong></span>
+              <span class="tile-impact">+9.5 kg CO₂</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- The Jar Visualization -->
+        <div class="jar-container glass-panel">
+          <div class="jar-label">Your Daily Carbon Jar</div>
+          
+          <div class="jar-neck"></div>
+          <div class="glass-jar">
+            <div class="jar-liquid-wrapper" id="jar-fill">
+              <!-- Animated waves -->
+              <svg class="wave-svg wave-back" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <path d="M0,10 C30,20 70,0 100,10 L100,20 L0,20 Z"></path>
+              </svg>
+              <svg class="wave-svg" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <path d="M0,10 C30,0 70,20 100,10 L100,20 L0,20 Z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="jar-stats">
+            Total Emitted: <span id="total-lifestyle-co2">21.0</span> kg CO₂
+          </div>
+          <div class="jar-level-tag" id="jar-rating-tag">MODERATE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE DIGITAL SHOCK -->
+  <section class="digital-shock-section" id="digital">
+    <div class="container">
+      <div class="section-header">
+        <h2>The Digital Shock</h2>
+        <p>Internet activity is not carbon-free. Drag the sliders to calculate the hidden impact of your modern digital life.</p>
+      </div>
+
+      <div class="shock-grid">
+        <!-- AI Card -->
+        <div class="shock-card glass-panel">
+          <div class="shock-icon">🤖</div>
+          <h3>AI Chat Queries</h3>
+          <p>Large language models use massive GPU compute power for generation.</p>
+          <div class="shock-input-wrapper">
+            <span class="shock-input-label">Queries per day</span>
+            <div class="slider-container">
+              <input type="range" class="shock-slider" id="val-ai" min="0" max="100" value="15">
+              <span class="slider-val" id="lbl-ai">15</span>
+            </div>
+          </div>
+          <div class="shock-output">
+            <div class="shock-val-co2" id="co2-ai">0.06 kg</div>
+            <div class="shock-equivalent" id="eq-ai">Equal to driving 240m</div>
+          </div>
+        </div>
+
+        <!-- Video Streaming Card -->
+        <div class="shock-card glass-panel">
+          <div class="shock-icon">🎬</div>
+          <h3>HD Video Streaming</h3>
+          <p>Gigabytes of data transfers through global servers and local routers.</p>
+          <div class="shock-input-wrapper">
+            <span class="shock-input-label">Hours per day</span>
+            <div class="slider-container">
+              <input type="range" class="shock-slider" id="val-stream" min="0" max="12" value="3">
+              <span class="slider-val" id="lbl-stream">3</span>
+            </div>
+          </div>
+          <div class="shock-output">
+            <div class="shock-val-co2" id="co2-stream">0.54 kg</div>
+            <div class="shock-equivalent" id="eq-stream">Equal to boiling 3.8L water</div>
+          </div>
+        </div>
+
+        <!-- Email Card -->
+        <div class="shock-card glass-panel">
+          <div class="shock-icon">✉️</div>
+          <h3>Emails Sent & Recv</h3>
+          <p>Spam filters, cloud storage, and attachments add up in massive server farms.</p>
+          <div class="shock-input-wrapper">
+            <span class="shock-input-label">Emails per day</span>
+            <div class="slider-container">
+              <input type="range" class="shock-slider" id="val-email" min="0" max="200" value="40">
+              <span class="slider-val" id="lbl-email">40</span>
+            </div>
+          </div>
+          <div class="shock-output">
+            <div class="shock-val-co2" id="co2-email">0.16 kg</div>
+            <div class="shock-equivalent" id="eq-email">Equal to driving 640m</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: THE FLIP -->
+  <section class="flip-section" id="flip">
+    <div class="container">
+      <div class="section-header">
+        <h2>The Flip</h2>
+        <p>Small daily changes lead to massive systemic savings. Toggle a carbon-heavy habit to see your clean swap impact.</p>
+      </div>
+
+      <div class="flip-container">
+        <!-- Swap 1 -->
+        <div class="flip-card glass-panel" id="swap-commute">
+          <div class="flip-badge-dirty" id="badge-commute">Dirty Habit Active</div>
+          <div class="flip-header">
+            <h3 class="flip-title">Commute Option</h3>
+            <p class="flip-subtitle">How do you cover 15 km to your workplace?</p>
+          </div>
+          <div class="flip-options">
+            <div class="flip-option active" data-swap="dirty" data-category="commute-swap">
+              <span class="flip-label">🚗 Solo SUV Commute</span>
+              <span class="flip-impact-calc">+6.2 kg CO₂</span>
+            </div>
+            <div class="flip-option" data-swap="clean" data-category="commute-swap">
+              <span class="flip-label">🚌 Clean Electric Bus / Walk</span>
+              <span class="flip-impact-calc">+0.4 kg CO₂</span>
+            </div>
+          </div>
+          <div class="flip-savings">
+            <span class="savings-label">Net Carbon Savings</span>
+            <span class="savings-val" id="savings-commute">0.0 kg</span>
+          </div>
+        </div>
+
+        <!-- Swap 2 -->
+        <div class="flip-card glass-panel" id="swap-meals">
+          <div class="flip-badge-dirty" id="badge-meals">Dirty Habit Active</div>
+          <div class="flip-header">
+            <h3 class="flip-title">Lunch Choice</h3>
+            <p class="flip-subtitle">What will you choose to refuel today?</p>
+          </div>
+          <div class="flip-options">
+            <div class="flip-option active" data-swap="dirty" data-category="meals-swap">
+              <span class="flip-label">🍔 Double Beef Burger & Fries</span>
+              <span class="flip-impact-calc">+5.4 kg CO₂</span>
+            </div>
+            <div class="flip-option" data-swap="clean" data-category="meals-swap">
+              <span class="flip-label">🥙 Organic Falafel Wrap & Salad</span>
+              <span class="flip-impact-calc">+0.8 kg CO₂</span>
+            </div>
+          </div>
+          <div class="flip-savings">
+            <span class="savings-label">Net Carbon Savings</span>
+            <span class="savings-val" id="savings-meals">0.0 kg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: YOUR CARD -->
+  <section class="card-section" id="snapshot">
+    <div class="container">
+      <div class="section-header">
+        <h2>Your Pledge Snapshot</h2>
+        <p>Download and share your personalized carbon report badge. Small changes build a better tomorrow.</p>
+      </div>
+
+      <div class="card-layout">
+        <!-- Interactive Options -->
+        <div class="card-info glass-panel">
+          <h3>Personalize Your Pledge</h3>
+          <p>Decide on a promise you'd like to feature on your card. Pick one that feels achievable for you.</p>
+          
+          <div class="pledge-input-group">
+            <label class="pledge-label" for="pledge-choice">Choose Your Promise</label>
+            <select class="pledge-select" id="pledge-choice">
+              <option value="commute">Swap driving for public transit twice a week</option>
+              <option value="diet">Introduce 3 fully plant-based days per week</option>
+              <option value="digital">Unplug completely for 2 hours every evening</option>
+              <option value="shopping">Buy thrifted clothing or wear what I own</option>
+            </select>
+          </div>
+
+          <p class="pledge-desc" style="margin-top: 12px; font-size: 0.95rem;">
+            Your footprint calculation is dynamically summarized onto this badge. Show your network how simple shifts drop your daily footprint.
+          </p>
+
+          <div style="margin-top: 24px;">
+            <button class="btn-primary" id="btn-download">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download Snapshot
+            </button>
+          </div>
+        </div>
+
+        <!-- Certificate Share Card Preview -->
+        <div class="card-preview-container">
+          <div class="carbon-share-card" id="badge-card">
+            <div class="card-logo">
+              <span>CARBON PULSE</span>
+              <span class="card-logo-dot"></span>
+            </div>
+            
+            <div class="card-main-score">
+              <div class="card-score-val" id="badge-score-val">22.1</div>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 2px;">kg CO₂ / day</p>
+              <div class="card-score-label" id="badge-rating-lbl">MODERATE footprint</div>
+            </div>
+
+            <div class="card-divider"></div>
+
+            <div class="card-stats-grid">
+              <div class="card-stat-item">
+                <span class="card-stat-label">Digital Cost</span>
+                <span class="card-stat-val" id="badge-digital-val">0.76 kg</span>
+              </div>
+              <div class="card-stat-item">
+                <span class="card-stat-label">Swap Savings</span>
+                <span class="card-stat-val" id="badge-savings-val" style="color: var(--accent-green);">0.00 kg</span>
+              </div>
+            </div>
+
+            <div class="card-stat-label" style="margin-bottom: 6px;">My Green Pledge</div>
+            <div class="card-pledge-quote" id="badge-pledge-txt">
+              Swap driving for public transit twice a week
+            </div>
+
+            <div class="card-footer">
+              Validating my invisible impact.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Carbon Pulse. Pair-programmed with Antigravity AI.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
