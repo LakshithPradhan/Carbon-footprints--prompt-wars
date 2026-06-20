@@ -1,340 +1,1145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carbon Pulse — Face Your Hidden Footprint</title>
-  <meta name="description" content="Discover your real-time carbon impact, visualize daily lifestyle choices in the carbon jar, calculate digital footprint shock, and pledge for a cleaner future.">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Carbon Pulse — Track your daily carbon footprint with India-specific data. Watch your world transform as your score rises.">
+<title>Carbon Pulse — Know Your Footprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   CARBON PULSE — Unified Styles
+   ══════════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{--T:1.2s ease}
+
+/* ┌──────────────────────────────────────────────┐
+   │  THEME: SAFE (light earthy green, bright)    │
+   └──────────────────────────────────────────────┘ */
+body.safe{
+  --bg:#edf7ea; --bg2:#dff0da; --bg3:#f5fbf3;
+  --surf:rgba(255,255,255,0.70); --surf2:rgba(234,248,230,0.88);
+  --txt:#162f18; --txt2:#2a5830; --txt3:#4a7c50;
+  --acc:#2d7d32; --acc2:#43a047; --acc3:#a5d6a7;
+  --brd:rgba(45,125,50,0.17); --glow:rgba(67,160,71,0.27);
+  --meter:linear-gradient(90deg,#81c784,#2d7d32);
+  --pill-bg:rgba(45,125,50,0.10); --pill-txt:#1b5e20; --pill-brd:rgba(67,160,71,0.55);
+  --card-on:rgba(45,125,50,0.12); --card-b:rgba(45,125,50,0.52);
+  --jar:#43a047; --jar-fill:rgba(67,160,71,0.30);
+  --sl-tr:rgba(45,125,50,0.18); --sl-th:#2d7d32;
+  --fd:rgba(183,28,28,0.07); --fc:rgba(45,125,50,0.09);
+  --sg1:#e8f5e9; --sg2:#c8e6c9; --nav:rgba(236,247,233,0.93);
+  --sec-alt:rgba(220,245,215,0.55)
+}
+
+/* ┌──────────────────────────────────────────────┐
+   │  THEME: WARNING (deep amber dark)            │
+   └──────────────────────────────────────────────┘ */
+body.warning{
+  --bg:#1a0d00; --bg2:#231400; --bg3:#120900;
+  --surf:rgba(48,27,0,0.74); --surf2:rgba(60,36,0,0.87);
+  --txt:#ffd54f; --txt2:#ffb300; --txt3:#ff9800;
+  --acc:#ff8f00; --acc2:#ffca28; --acc3:#ffe082;
+  --brd:rgba(255,143,0,0.20); --glow:rgba(255,143,0,0.36);
+  --meter:linear-gradient(90deg,#ffca28,#e65100);
+  --pill-bg:rgba(255,143,0,0.13); --pill-txt:#ffca28; --pill-brd:rgba(255,143,0,0.55);
+  --card-on:rgba(255,143,0,0.14); --card-b:rgba(255,143,0,0.55);
+  --jar:#ff8f00; --jar-fill:rgba(255,143,0,0.34);
+  --sl-tr:rgba(255,143,0,0.17); --sl-th:#ff8f00;
+  --fd:rgba(230,80,0,0.14); --fc:rgba(100,200,0,0.10);
+  --sg1:#3d2000; --sg2:#5a3200; --nav:rgba(26,13,0,0.93);
+  --sec-alt:rgba(40,22,0,0.70)
+}
+
+/* ┌──────────────────────────────────────────────┐
+   │  THEME: CRISIS (full dark red)               │
+   └──────────────────────────────────────────────┘ */
+body.crisis{
+  --bg:#0d0000; --bg2:#180000; --bg3:#080000;
+  --surf:rgba(35,0,0,0.76); --surf2:rgba(50,0,0,0.88);
+  --txt:#ff5252; --txt2:#ff1744; --txt3:#ff8a80;
+  --acc:#d50000; --acc2:#ff1744; --acc3:#ff8a80;
+  --brd:rgba(213,0,0,0.28); --glow:rgba(213,0,0,0.44);
+  --meter:linear-gradient(90deg,#ff5252,#b71c1c);
+  --pill-bg:rgba(213,0,0,0.15); --pill-txt:#ff5252; --pill-brd:rgba(213,0,0,0.55);
+  --card-on:rgba(213,0,0,0.18); --card-b:rgba(213,0,0,0.60);
+  --jar:#d50000; --jar-fill:rgba(213,0,0,0.38);
+  --sl-tr:rgba(213,0,0,0.17); --sl-th:#d50000;
+  --fd:rgba(200,0,0,0.14); --fc:rgba(80,180,0,0.10);
+  --sg1:#1a0000; --sg2:#2d0000; --nav:rgba(13,0,0,0.95);
+  --sec-alt:rgba(28,0,0,0.70)
+}
+
+/* ══ BASE ══ */
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--bg); color:var(--txt); min-height:100vh; overflow-x:hidden;
+  transition:background var(--T),color var(--T)
+}
+::selection{background:var(--acc);color:#fff}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--brd);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+
+/* ══ BACKGROUND GLOW OVERLAYS (fade in/out per theme) ══ */
+.bgGlow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:0;transition:opacity var(--T)
+}
+.gS{background:radial-gradient(ellipse 66% 56% at 78% 18%,rgba(67,160,71,.11),transparent)}
+.gW{background:radial-gradient(ellipse 66% 56% at 78% 18%,rgba(255,143,0,.14),transparent)}
+.gC{background:radial-gradient(ellipse 66% 56% at 78% 18%,rgba(213,0,0,.17),transparent)}
+body.safe    .gS{opacity:1}
+body.warning .gW{opacity:1}
+body.crisis  .gC{opacity:1}
+
+/* ══ FIXED LAYERS ══ */
+#pCvs{position:fixed;inset:0;z-index:1;pointer-events:none}
+#earthBox{
+  position:fixed;top:-100px;right:-120px;
+  width:510px;height:510px;z-index:2;pointer-events:none;opacity:.86
+}
+
+/* ══ CRISIS ALERT BANNER ══ */
+#crsBanner{
+  position:fixed;top:0;left:0;right:0;z-index:201;
+  padding:11px 20px;text-align:center;
+  background:linear-gradient(90deg,#c62828,#d50000,#c62828);
+  background-size:200% 100%;
+  color:#fff;font-family:'Share Tech Mono',monospace;
+  font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;
+  transform:translateY(-100%);
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1);
+  animation:bPulse 2.5s ease-in-out infinite
+}
+body.crisis #crsBanner{transform:translateY(0)}
+@keyframes bPulse{
+  0%,100%{background-position:0% 50%;box-shadow:0 2px 20px rgba(213,0,0,.5)}
+  50%{background-position:100% 50%;box-shadow:0 2px 44px rgba(213,0,0,.9)}
+}
+
+/* ══ NAV ══ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 44px;background:var(--nav);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--brd);
+  transition:top .4s ease,background var(--T),border-color var(--T)
+}
+body.crisis #nav{top:40px}
+.navLogo{
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:1.22rem;
+  color:var(--acc);letter-spacing:-.4px;display:flex;align-items:center;gap:8px;
+  transition:color var(--T)
+}
+.navBadge{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surf);border:1px solid var(--brd);
+  border-radius:50px;padding:7px 18px;backdrop-filter:blur(14px);
+  transition:background var(--T),border-color var(--T)
+}
+.navLbl{font-size:.74rem;color:var(--txt3);transition:color var(--T)}
+#navN{
+  font-family:'Share Tech Mono',monospace;font-size:1rem;
+  color:var(--acc);transition:color var(--T)
+}
+
+/* ══ SECTION SHARED ══ */
+.S{position:relative;z-index:10}
+.Si{max-width:1200px;margin:0 auto;padding:80px 44px}
+.sT{
+  font-family:'Outfit',sans-serif;font-weight:800;
+  font-size:clamp(1.9rem,4.5vw,3rem);color:var(--txt);
+  letter-spacing:-1.2px;margin-bottom:8px;transition:color var(--T)
+}
+.sS{font-size:1.02rem;color:var(--txt3);font-weight:500;margin-bottom:44px;transition:color var(--T)}
+.div{
+  position:relative;z-index:10;height:1px;
+  max-width:1200px;margin:0 auto;
+  background:linear-gradient(90deg,transparent,var(--brd),transparent);
+  transition:background var(--T)
+}
+
+/* ══ GLASS CARD ══ */
+.G{
+  background:var(--surf);border:1px solid var(--brd);border-radius:20px;
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  box-shadow:0 4px 24px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.10);
+  transition:background var(--T),border-color var(--T)
+}
+
+/* ══ HERO ══ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:140px 44px 100px;max-width:1200px;margin:0 auto;
+  position:relative;z-index:10
+}
+#pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--pill-bg);color:var(--pill-txt);
+  border:1.5px solid var(--pill-brd);border-radius:50px;
+  padding:8px 22px;margin-bottom:28px;
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:.88rem;
+  letter-spacing:.5px;transition:all var(--T);
+  animation:pPulse 3s ease-in-out infinite
+}
+@keyframes pPulse{
+  0%,100%{box-shadow:0 0 0 0 var(--glow)}
+  50%{box-shadow:0 0 0 10px rgba(0,0,0,0)}
+}
+#hH{
+  font-family:'Outfit',sans-serif;font-weight:900;
+  font-size:clamp(3rem,9vw,6.5rem);line-height:1.0;
+  color:var(--txt);letter-spacing:-3.5px;text-transform:lowercase;
+  margin-bottom:20px;transition:color var(--T)
+}
+.hSub{font-size:1.05rem;color:var(--txt3);font-weight:500;margin-bottom:22px;transition:color var(--T)}
+.co2R{display:flex;align-items:baseline;gap:14px;margin-bottom:32px}
+#tCO2{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(4.5rem,14vw,9rem);color:var(--acc);
+  line-height:1;text-shadow:0 0 50px var(--glow);
+  transition:color var(--T),text-shadow var(--T)
+}
+.co2U{
+  font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:700;
+  color:var(--txt3);transition:color var(--T)
+}
+.mWrap{max-width:560px}
+.mTrk{
+  height:10px;border-radius:10px;
+  background:var(--surf2);border:1px solid var(--brd);overflow:hidden;
+  transition:background var(--T),border-color var(--T)
+}
+#mFill{
+  height:100%;width:0%;border-radius:10px;background:var(--meter);
+  transition:width .8s cubic-bezier(.34,1.56,.64,1),background var(--T);
+  box-shadow:0 0 16px var(--glow)
+}
+.mLbls{display:flex;justify-content:space-between;margin-top:7px}
+.mL{font-family:'Share Tech Mono',monospace;font-size:.67rem;color:var(--txt3);transition:color var(--T)}
+
+/* ══ LIFESTYLE ══ */
+#secL{background:var(--sec-alt);transition:background var(--T)}
+.lL{display:grid;grid-template-columns:1fr 170px;gap:32px;align-items:start}
+.aG{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+/* Activity card */
+.aC{
+  background:var(--surf);border:1.5px solid var(--brd);border-radius:16px;
+  padding:20px 18px;cursor:pointer;user-select:none;
+  backdrop-filter:blur(14px);position:relative;
+  transition:transform .22s ease,box-shadow .22s ease,background var(--T),border-color var(--T)
+}
+.aC:hover{transform:translateY(-4px);box-shadow:0 12px 36px var(--glow)}
+.aC.on{background:var(--card-on);border-color:var(--card-b);box-shadow:0 0 0 3px var(--glow),0 8px 28px var(--glow)}
+.aIco{font-size:2rem;margin-bottom:9px;display:block}
+.aNm{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;color:var(--txt);margin-bottom:5px;transition:color var(--T)}
+.aKg{font-family:'Share Tech Mono',monospace;font-size:1.02rem;color:var(--acc);margin-bottom:6px;transition:color var(--T)}
+.aEq{font-size:.7rem;color:var(--txt3);line-height:1.45;transition:color var(--T)}
+.aChk{
+  position:absolute;top:12px;right:12px;
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid var(--brd);background:var(--surf2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;color:transparent;
+  transition:all .22s ease,border-color var(--T),background var(--T)
+}
+.aC.on .aChk{background:var(--acc);border-color:var(--acc);color:#fff}
+/* Jar */
+.jSticky{position:sticky;top:120px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.jTtl{font-family:'Share Tech Mono',monospace;font-size:.63rem;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;text-align:center;transition:color var(--T)}
+.jNeck{width:66px;height:16px;border:2.5px solid var(--jar);border-radius:4px 4px 0 0;border-bottom:none;margin:0 auto;transition:border-color var(--T)}
+.jBody{width:108px;height:168px;border:2.5px solid var(--jar);border-top:none;border-radius:0 0 18px 18px;position:relative;overflow:hidden;background:var(--surf);transition:border-color var(--T),background var(--T)}
+.jLiq{position:absolute;bottom:0;left:0;right:0;height:0%;background:var(--jar-fill);overflow:hidden;transition:height .8s cubic-bezier(.34,1.56,.64,1),background var(--T)}
+.jWv{position:absolute;top:-12px;left:-50%;width:200%;height:24px;animation:jW 3s linear infinite;color:var(--jar);transition:color var(--T)}
+.jWv2{animation:jW2 2.2s linear infinite;opacity:.55}
+@keyframes jW {0%{transform:translateX(0)} 100%{transform:translateX(50%)}}
+@keyframes jW2{0%{transform:translateX(0)} 100%{transform:translateX(-50%)}}
+.jPct{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:.82rem;color:var(--txt);z-index:2;white-space:nowrap;transition:color var(--T)}
+.jVal{font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--acc);text-align:center;transition:color var(--T)}
+
+/* ══ DIGITAL ══ */
+.dBg{background:var(--bg3);border-radius:28px;padding:48px 40px;transition:background var(--T)}
+.slG{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.slC{padding:28px 24px;border-radius:20px;transition:transform .2s ease,box-shadow .2s ease}
+.slC:hover{transform:translateY(-3px);box-shadow:0 8px 28px var(--glow)}
+.slI{font-size:2.2rem;margin-bottom:12px}
+.slN{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;color:var(--txt);margin-bottom:4px;transition:color var(--T)}
+.slKg{font-family:'Share Tech Mono',monospace;font-size:1.55rem;color:var(--acc);margin-bottom:6px;min-height:2rem;transition:color var(--T)}
+.slEq{font-size:.76rem;color:var(--txt3);margin-bottom:20px;min-height:32px;line-height:1.5;transition:color var(--T)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:5px;border-radius:4px;background:var(--sl-tr);outline:none;cursor:pointer;transition:background var(--T)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--sl-th);cursor:pointer;box-shadow:0 0 10px var(--glow);transition:background var(--T)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sl-th);border:none;cursor:pointer;box-shadow:0 0 10px var(--glow)}
+.slRR{display:flex;justify-content:space-between;margin-top:6px;font-family:'Share Tech Mono',monospace;font-size:.64rem;color:var(--txt3);transition:color var(--T)}
+.dT{margin-top:24px;padding:15px 22px;background:var(--surf);border:1px solid var(--brd);border-radius:14px;display:flex;justify-content:space-between;align-items:center;transition:background var(--T),border-color var(--T)}
+.dTl{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;color:var(--txt2);transition:color var(--T)}
+#dSub{font-family:'Share Tech Mono',monospace;font-size:1.2rem;color:var(--acc);transition:color var(--T)}
+
+/* ══ FLIP ══ */
+.fG{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.fCard{padding:28px;border-radius:22px}
+.fTit{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.08rem;color:var(--txt);margin-bottom:18px;transition:color var(--T)}
+.fOpts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fOpt{
+  padding:16px 12px;border-radius:14px;
+  border:2.5px solid transparent;cursor:pointer;text-align:center;
+  transition:all .28s ease;user-select:none
+}
+.fOpt.dirty{background:var(--fd);border-color:rgba(183,28,28,.22)}
+.fOpt.clean{background:var(--fc);border-color:rgba(45,125,50,.22)}
+.fOpt.sel{border-color:var(--acc);box-shadow:0 0 20px var(--glow);transform:scale(1.03)}
+.fIco{font-size:1.8rem;margin-bottom:6px}
+.fNm{font-family:'Outfit',sans-serif;font-weight:700;font-size:.82rem;color:var(--txt);margin-bottom:4px;transition:color var(--T)}
+.fCo{font-family:'Share Tech Mono',monospace;font-size:.88rem;color:var(--acc);transition:color var(--T)}
+.fSave{font-family:'Share Tech Mono',monospace;font-size:.8rem;min-height:36px;padding:9px 14px;border-radius:10px;text-align:center;transition:all .28s ease}
+.fSave.neu{color:var(--txt3);background:var(--surf2);border:1px dashed var(--brd)}
+.fSave.win{color:#66bb6a;background:rgba(102,187,106,.1);border:1px dashed rgba(102,187,106,.38)}
+.fTot{margin-top:28px;padding:15px 22px;background:var(--surf);border:1px solid var(--brd);border-radius:14px;display:flex;justify-content:space-between;align-items:center;transition:background var(--T),border-color var(--T)}
+.fTotL{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;color:var(--txt2);transition:color var(--T)}
+#fSub{font-family:'Share Tech Mono',monospace;font-size:1.2rem;color:var(--acc);transition:color var(--T)}
+
+/* ══ SHARE ══ */
+.shL{display:grid;grid-template-columns:1fr 324px;gap:44px;align-items:start}
+.shPrev{
+  background:linear-gradient(135deg,var(--sg1),var(--sg2));
+  border-radius:24px;padding:40px;border:1px solid var(--brd);
+  position:relative;overflow:hidden;min-height:290px;
+  transition:all var(--T)
+}
+.shPrev::after{content:'🌍';position:absolute;font-size:10rem;right:-10px;bottom:-22px;opacity:.07;pointer-events:none}
+.spTag{font-family:'Share Tech Mono',monospace;font-size:.66rem;letter-spacing:3px;text-transform:uppercase;color:var(--txt3);margin-bottom:14px;transition:color var(--T)}
+.spHd{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.4rem;color:var(--txt);margin-bottom:6px;transition:color var(--T)}
+#spN{font-family:'Share Tech Mono',monospace;font-size:4rem;color:var(--acc);line-height:1;margin-bottom:4px;transition:color var(--T)}
+.spU{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:600;color:var(--txt3);display:block;margin-bottom:14px;transition:color var(--T)}
+#spSt{font-family:'Outfit',sans-serif;font-weight:700;font-size:.88rem;color:var(--pill-txt);background:var(--pill-bg);border:1px solid var(--pill-brd);display:inline-block;padding:6px 16px;border-radius:50px;margin-bottom:14px;transition:all var(--T)}
+#spPl{font-size:.84rem;color:var(--txt2);font-style:italic;line-height:1.5;transition:color var(--T)}
+.shCtrl{display:flex;flex-direction:column;gap:16px}
+.shLbl{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;color:var(--txt2);transition:color var(--T)}
+#pDrop{
+  width:100%;padding:13px 40px 13px 16px;border-radius:12px;
+  border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;outline:none;cursor:pointer;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  transition:all var(--T)
+}
+#pDrop:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
+#pDrop option{background:#1a1a1a;color:#eee}
+#dlBtn{
+  width:100%;padding:16px;border-radius:14px;border:none;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;
+  letter-spacing:.3px;cursor:pointer;
+  box-shadow:0 4px 20px var(--glow);
+  transition:transform .2s ease,box-shadow .2s ease,background var(--T)
+}
+#dlBtn:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow)}
+#dlBtn:active{transform:translateY(0)}
+.shNote{font-size:.72rem;color:var(--txt3);text-align:center;line-height:1.5;transition:color var(--T)}
+
+/* ══ FOOTER ══ */
+footer{
+  position:relative;z-index:10;text-align:center;padding:48px 40px;
+  border-top:1px solid var(--brd);background:var(--bg2);
+  transition:background var(--T),border-color var(--T)
+}
+.fLogo{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;color:var(--acc);margin-bottom:12px;transition:color var(--T)}
+footer p{font-size:.8rem;color:var(--txt3);margin-bottom:5px;line-height:1.6;transition:color var(--T)}
+
+/* ══ ANIMATIONS ══ */
+@keyframes nPop{0%{transform:scale(1)} 40%{transform:scale(1.07)} 100%{transform:scale(1)}}
+.nPop{animation:nPop .3s ease}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:960px){
+  #nav{padding:13px 22px}
+  #hero{padding:115px 22px 75px}
+  .Si{padding:60px 22px}
+  .lL{grid-template-columns:1fr}
+  .jSticky{position:static;flex-direction:row;justify-content:center;gap:24px;margin-top:26px}
+  .shL{grid-template-columns:1fr}
+  #earthBox{width:290px;height:290px;top:-40px;right:-65px}
+  .dBg{padding:36px 22px}
+}
+@media(max-width:640px){
+  .aG{grid-template-columns:1fr 1fr}
+  .fG{grid-template-columns:1fr}
+  .fOpts{grid-template-columns:1fr 1fr}
+  .slG{grid-template-columns:1fr}
+  #hH{letter-spacing:-1.5px}
+  #earthBox{width:200px;height:200px;top:-25px;right:-30px;opacity:.55}
+}
+@media(max-width:420px){
+  .fOpts{grid-template-columns:1fr}
+  .aG{grid-template-columns:1fr}
+}
+</style>
 </head>
-<body>
+<body class="safe">
 
-  <!-- Floating Background Glows -->
-  <div class="bg-glows">
-    <div class="glow-1"></div>
-    <div class="glow-2"></div>
+<!-- Background glow overlays -->
+<div class="bgGlow gS"></div>
+<div class="bgGlow gW"></div>
+<div class="bgGlow gC"></div>
+
+<!-- Particle canvas -->
+<canvas id="pCvs"></canvas>
+
+<!-- Three.js Earth -->
+<div id="earthBox"></div>
+
+<!-- Crisis banner -->
+<div id="crsBanner">⚠ PLANETARY EMERGENCY — Your carbon footprint is breaking the atmosphere ⚠</div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <div class="navLogo">🌍 Carbon Pulse</div>
+  <div class="navBadge">
+    <span class="navLbl">Today</span>
+    <span id="navN">3.70</span>
+    <span class="navLbl">kg CO₂</span>
   </div>
+</nav>
 
-  <!-- SECTION 1: THE HOOK -->
-  <header class="hero-section" id="hero">
-    <div class="ticker-container">
-      <div class="ticker-label">Global CO₂ Emitted Since You Loaded This Page</div>
-      <div class="ticker-value" id="global-co2-counter">0.00</div>
-      <div class="ticker-unit">Tonnes of CO₂</div>
+<main>
+
+<!-- ═══════════════════════════════════════
+     SECTION 1 — HERO
+═══════════════════════════════════════ -->
+<div class="S">
+<div id="hero">
+  <div style="max-width:660px">
+    <div id="pill">🌿 Safe Zone</div>
+    <h1 id="hH">shaping the world</h1>
+    <p class="hSub">Your estimated daily carbon footprint</p>
+    <div class="co2R">
+      <span id="tCO2">3.70</span>
+      <span class="co2U">kg CO₂</span>
     </div>
-    <h1 class="hero-title">You will emit carbon 47 times today before lunch.</h1>
-    <p class="hero-subtitle">Every click, bite, commute, and streaming minute leaves an invisible trace.</p>
-    <p class="hero-desc">We make carbon concrete. Tap through your average daily activities below to see how fast you fill the global jar.</p>
-    <a href="#lifestyle" class="btn-primary">
-      Measure Your Day
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-    </a>
-    <div class="scroll-indicator">
-      Scroll to explore
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-    </div>
-  </header>
-
-  <!-- SECTION 2: YOUR DAY & THE JAR -->
-  <section class="lifestyle-section" id="lifestyle">
-    <div class="container">
-      <div class="section-header">
-        <h2>Your Lifestyle Footprint</h2>
-        <p>Select the habits that match your typical day to fill the carbon jar. Watch it react in real time.</p>
-      </div>
-
-      <div class="lifestyle-layout">
-        <!-- Interactive Tiles Grid -->
-        <div class="tiles-grid">
-          
-          <!-- Commute Tile -->
-          <div class="tile-card glass-panel" data-category="commute" data-val="5.2" id="tile-commute">
-            <div>
-              <div class="tile-icon">🚗</div>
-              <h3 class="tile-title">Solo Commuting</h3>
-              <p>Driving alone to work or school in a fossil-fueled vehicle.</p>
-            </div>
-            <div class="tile-status">
-              <span>Status: <strong class="status-lbl">Selected</strong></span>
-              <span class="tile-impact">+5.2 kg CO₂</span>
-            </div>
-          </div>
-
-          <!-- Beef/Meal Tile -->
-          <div class="tile-card glass-panel" data-category="meals" data-val="4.8" id="tile-meals">
-            <div>
-              <div class="tile-icon">🥩</div>
-              <h3 class="tile-title">Meat-Heavy Meals</h3>
-              <p>Eating beef, dairy, or pork options during the day.</p>
-            </div>
-            <div class="tile-status">
-              <span>Status: <strong class="status-lbl">Selected</strong></span>
-              <span class="tile-impact">+4.8 kg CO₂</span>
-            </div>
-          </div>
-
-          <!-- Streaming Tile -->
-          <div class="tile-card glass-panel" data-category="screentime" data-val="1.5" id="tile-screentime">
-            <div>
-              <div class="tile-icon">🖥️</div>
-              <h3 class="tile-title">High-End Gaming</h3>
-              <p>Several hours of console or PC gaming at max graphic settings.</p>
-            </div>
-            <div class="tile-status">
-              <span>Status: <strong class="status-lbl">Selected</strong></span>
-              <span class="tile-impact">+1.5 kg CO₂</span>
-            </div>
-          </div>
-
-          <!-- Shopping Tile -->
-          <div class="tile-card glass-panel" data-category="shopping" data-val="9.5" id="tile-shopping">
-            <div>
-              <div class="tile-icon">🛍️</div>
-              <h3 class="tile-title">Fast Fashion Checkout</h3>
-              <p>Buying cheap synthetic clothing shipped express from overseas.</p>
-            </div>
-            <div class="tile-status">
-              <span>Status: <strong class="status-lbl">Selected</strong></span>
-              <span class="tile-impact">+9.5 kg CO₂</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- The Jar Visualization -->
-        <div class="jar-container glass-panel">
-          <div class="jar-label">Your Daily Carbon Jar</div>
-          
-          <div class="jar-neck"></div>
-          <div class="glass-jar">
-            <div class="jar-liquid-wrapper" id="jar-fill">
-              <!-- Animated waves -->
-              <svg class="wave-svg wave-back" viewBox="0 0 100 20" preserveAspectRatio="none">
-                <path d="M0,10 C30,20 70,0 100,10 L100,20 L0,20 Z"></path>
-              </svg>
-              <svg class="wave-svg" viewBox="0 0 100 20" preserveAspectRatio="none">
-                <path d="M0,10 C30,0 70,20 100,10 L100,20 L0,20 Z"></path>
-              </svg>
-            </div>
-          </div>
-
-          <div class="jar-stats">
-            Total Emitted: <span id="total-lifestyle-co2">21.0</span> kg CO₂
-          </div>
-          <div class="jar-level-tag" id="jar-rating-tag">MODERATE</div>
-        </div>
+    <div class="mWrap">
+      <div class="mTrk"><div id="mFill"></div></div>
+      <div class="mLbls">
+        <span class="mL">0</span>
+        <span class="mL">5 ↑ safe</span>
+        <span class="mL">15 ↑ warn</span>
+        <span class="mL">25+ kg</span>
       </div>
     </div>
-  </section>
+  </div>
+</div>
+</div>
 
-  <!-- SECTION 3: THE DIGITAL SHOCK -->
-  <section class="digital-shock-section" id="digital">
-    <div class="container">
-      <div class="section-header">
-        <h2>The Digital Shock</h2>
-        <p>Internet activity is not carbon-free. Drag the sliders to calculate the hidden impact of your modern digital life.</p>
-      </div>
+<div class="div"></div>
 
-      <div class="shock-grid">
-        <!-- AI Card -->
-        <div class="shock-card glass-panel">
-          <div class="shock-icon">🤖</div>
-          <h3>AI Chat Queries</h3>
-          <p>Large language models use massive GPU compute power for generation.</p>
-          <div class="shock-input-wrapper">
-            <span class="shock-input-label">Queries per day</span>
-            <div class="slider-container">
-              <input type="range" class="shock-slider" id="val-ai" min="0" max="100" value="15">
-              <span class="slider-val" id="lbl-ai">15</span>
-            </div>
-          </div>
-          <div class="shock-output">
-            <div class="shock-val-co2" id="co2-ai">0.06 kg</div>
-            <div class="shock-equivalent" id="eq-ai">Equal to driving 240m</div>
-          </div>
-        </div>
+<!-- ═══════════════════════════════════════
+     SECTION 2 — LIFESTYLE TILES
+═══════════════════════════════════════ -->
+<div class="S" id="secL">
+<div class="Si">
+  <h2 class="sT">Your Daily Lifestyle</h2>
+  <p class="sS">Tap activities you did today — watch your carbon footprint grow</p>
+  <div class="lL">
+    <!-- Activity grid (JS-built) -->
+    <div class="aG" id="aGrid"></div>
 
-        <!-- Video Streaming Card -->
-        <div class="shock-card glass-panel">
-          <div class="shock-icon">🎬</div>
-          <h3>HD Video Streaming</h3>
-          <p>Gigabytes of data transfers through global servers and local routers.</p>
-          <div class="shock-input-wrapper">
-            <span class="shock-input-label">Hours per day</span>
-            <div class="slider-container">
-              <input type="range" class="shock-slider" id="val-stream" min="0" max="12" value="3">
-              <span class="slider-val" id="lbl-stream">3</span>
-            </div>
+    <!-- Carbon Jar -->
+    <div class="jSticky">
+      <div class="jTtl">Carbon Jar</div>
+      <div>
+        <div class="jNeck"></div>
+        <div class="jBody">
+          <div class="jLiq" id="jLiq">
+            <svg class="jWv" viewBox="0 0 200 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <path fill="currentColor" opacity=".6" d="M0,12 C25,0 50,24 75,12 C100,0 125,24 150,12 C175,0 200,24 200,12 L200,24 L0,24 Z"/>
+            </svg>
+            <svg class="jWv jWv2" viewBox="0 0 200 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <path fill="currentColor" opacity=".38" d="M0,16 C35,4 65,28 95,16 C125,4 155,28 185,16 C200,10 200,20 200,20 L200,24 L0,24 Z"/>
+            </svg>
           </div>
-          <div class="shock-output">
-            <div class="shock-val-co2" id="co2-stream">0.54 kg</div>
-            <div class="shock-equivalent" id="eq-stream">Equal to boiling 3.8L water</div>
-          </div>
-        </div>
-
-        <!-- Email Card -->
-        <div class="shock-card glass-panel">
-          <div class="shock-icon">✉️</div>
-          <h3>Emails Sent & Recv</h3>
-          <p>Spam filters, cloud storage, and attachments add up in massive server farms.</p>
-          <div class="shock-input-wrapper">
-            <span class="shock-input-label">Emails per day</span>
-            <div class="slider-container">
-              <input type="range" class="shock-slider" id="val-email" min="0" max="200" value="40">
-              <span class="slider-val" id="lbl-email">40</span>
-            </div>
-          </div>
-          <div class="shock-output">
-            <div class="shock-val-co2" id="co2-email">0.16 kg</div>
-            <div class="shock-equivalent" id="eq-email">Equal to driving 640m</div>
-          </div>
+          <span class="jPct" id="jPct">15%</span>
         </div>
       </div>
+      <div class="jVal" id="jVal">3.70 kg</div>
     </div>
-  </section>
+  </div>
+</div>
+</div>
 
-  <!-- SECTION 4: THE FLIP -->
-  <section class="flip-section" id="flip">
-    <div class="container">
-      <div class="section-header">
-        <h2>The Flip</h2>
-        <p>Small daily changes lead to massive systemic savings. Toggle a carbon-heavy habit to see your clean swap impact.</p>
+<div class="div"></div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — DIGITAL SHOCK
+═══════════════════════════════════════ -->
+<div class="S" id="secD">
+<div class="Si">
+  <div class="dBg">
+    <h2 class="sT">Digital Carbon Shock</h2>
+    <p class="sS">Your screen habits carry a hidden carbon cost</p>
+    <div class="slG">
+
+      <div class="slC G">
+        <div class="slI">🤖</div>
+        <div class="slN">AI Queries per Day</div>
+        <div class="slKg" id="aiKg">0.00000 kg</div>
+        <div class="slEq" id="aiEq">Slide to reveal your AI footprint</div>
+        <input type="range" id="aiSl" min="0" max="200" value="0" step="1" aria-label="AI queries per day">
+        <div class="slRR"><span>0</span><span>200 queries</span></div>
       </div>
 
-      <div class="flip-container">
-        <!-- Swap 1 -->
-        <div class="flip-card glass-panel" id="swap-commute">
-          <div class="flip-badge-dirty" id="badge-commute">Dirty Habit Active</div>
-          <div class="flip-header">
-            <h3 class="flip-title">Commute Option</h3>
-            <p class="flip-subtitle">How do you cover 15 km to your workplace?</p>
-          </div>
-          <div class="flip-options">
-            <div class="flip-option active" data-swap="dirty" data-category="commute-swap">
-              <span class="flip-label">🚗 Solo SUV Commute</span>
-              <span class="flip-impact-calc">+6.2 kg CO₂</span>
-            </div>
-            <div class="flip-option" data-swap="clean" data-category="commute-swap">
-              <span class="flip-label">🚌 Clean Electric Bus / Walk</span>
-              <span class="flip-impact-calc">+0.4 kg CO₂</span>
-            </div>
-          </div>
-          <div class="flip-savings">
-            <span class="savings-label">Net Carbon Savings</span>
-            <span class="savings-val" id="savings-commute">0.0 kg</span>
-          </div>
-        </div>
-
-        <!-- Swap 2 -->
-        <div class="flip-card glass-panel" id="swap-meals">
-          <div class="flip-badge-dirty" id="badge-meals">Dirty Habit Active</div>
-          <div class="flip-header">
-            <h3 class="flip-title">Lunch Choice</h3>
-            <p class="flip-subtitle">What will you choose to refuel today?</p>
-          </div>
-          <div class="flip-options">
-            <div class="flip-option active" data-swap="dirty" data-category="meals-swap">
-              <span class="flip-label">🍔 Double Beef Burger & Fries</span>
-              <span class="flip-impact-calc">+5.4 kg CO₂</span>
-            </div>
-            <div class="flip-option" data-swap="clean" data-category="meals-swap">
-              <span class="flip-label">🥙 Organic Falafel Wrap & Salad</span>
-              <span class="flip-impact-calc">+0.8 kg CO₂</span>
-            </div>
-          </div>
-          <div class="flip-savings">
-            <span class="savings-label">Net Carbon Savings</span>
-            <span class="savings-val" id="savings-meals">0.0 kg</span>
-          </div>
-        </div>
+      <div class="slC G">
+        <div class="slI">🎬</div>
+        <div class="slN">Streaming Hours</div>
+        <div class="slKg" id="stKg">0.000 kg</div>
+        <div class="slEq" id="stEq">Slide to reveal your streaming footprint</div>
+        <input type="range" id="stSl" min="0" max="12" value="0" step="0.5" aria-label="Streaming hours">
+        <div class="slRR"><span>0</span><span>12 hrs</span></div>
       </div>
+
+      <div class="slC G">
+        <div class="slI">📧</div>
+        <div class="slN">Emails Sent</div>
+        <div class="slKg" id="emKg">0.000 kg</div>
+        <div class="slEq" id="emEq">Slide to reveal your email footprint</div>
+        <input type="range" id="emSl" min="0" max="200" value="0" step="1" aria-label="Emails sent">
+        <div class="slRR"><span>0</span><span>200 emails</span></div>
+      </div>
+
     </div>
-  </section>
+    <div class="dT">
+      <span class="dTl">📡 Digital subtotal</span>
+      <span id="dSub">0.000 kg CO₂</span>
+    </div>
+  </div>
+</div>
+</div>
 
-  <!-- SECTION 5: YOUR CARD -->
-  <section class="card-section" id="snapshot">
-    <div class="container">
-      <div class="section-header">
-        <h2>Your Pledge Snapshot</h2>
-        <p>Download and share your personalized carbon report badge. Small changes build a better tomorrow.</p>
-      </div>
+<div class="div"></div>
 
-      <div class="card-layout">
-        <!-- Interactive Options -->
-        <div class="card-info glass-panel">
-          <h3>Personalize Your Pledge</h3>
-          <p>Decide on a promise you'd like to feature on your card. Pick one that feels achievable for you.</p>
-          
-          <div class="pledge-input-group">
-            <label class="pledge-label" for="pledge-choice">Choose Your Promise</label>
-            <select class="pledge-select" id="pledge-choice">
-              <option value="commute">Swap driving for public transit twice a week</option>
-              <option value="diet">Introduce 3 fully plant-based days per week</option>
-              <option value="digital">Unplug completely for 2 hours every evening</option>
-              <option value="shopping">Buy thrifted clothing or wear what I own</option>
-            </select>
-          </div>
+<!-- ═══════════════════════════════════════
+     SECTION 4 — THE FLIP
+═══════════════════════════════════════ -->
+<div class="S" id="secF">
+<div class="Si">
+  <h2 class="sT">The Flip</h2>
+  <p class="sS">Toggle between your habit and a cleaner swap — see the carbon savings stack up</p>
+  <div class="fG">
 
-          <p class="pledge-desc" style="margin-top: 12px; font-size: 0.95rem;">
-            Your footprint calculation is dynamically summarized onto this badge. Show your network how simple shifts drop your daily footprint.
-          </p>
-
-          <div style="margin-top: 24px;">
-            <button class="btn-primary" id="btn-download">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              Download Snapshot
-            </button>
-          </div>
+    <div class="fCard G">
+      <div class="fTit">🚗 Daily Commute Habit</div>
+      <div class="fOpts">
+        <div class="fOpt dirty sel" id="f1d" onclick="setFlip(1,'dirty')" role="button" tabindex="0">
+          <div class="fIco">🛵</div>
+          <div class="fNm">Petrol Bike</div>
+          <div class="fCo">1.20 kg CO₂</div>
         </div>
-
-        <!-- Certificate Share Card Preview -->
-        <div class="card-preview-container">
-          <div class="carbon-share-card" id="badge-card">
-            <div class="card-logo">
-              <span>CARBON PULSE</span>
-              <span class="card-logo-dot"></span>
-            </div>
-            
-            <div class="card-main-score">
-              <div class="card-score-val" id="badge-score-val">22.1</div>
-              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 2px;">kg CO₂ / day</p>
-              <div class="card-score-label" id="badge-rating-lbl">MODERATE footprint</div>
-            </div>
-
-            <div class="card-divider"></div>
-
-            <div class="card-stats-grid">
-              <div class="card-stat-item">
-                <span class="card-stat-label">Digital Cost</span>
-                <span class="card-stat-val" id="badge-digital-val">0.76 kg</span>
-              </div>
-              <div class="card-stat-item">
-                <span class="card-stat-label">Swap Savings</span>
-                <span class="card-stat-val" id="badge-savings-val" style="color: var(--accent-green);">0.00 kg</span>
-              </div>
-            </div>
-
-            <div class="card-stat-label" style="margin-bottom: 6px;">My Green Pledge</div>
-            <div class="card-pledge-quote" id="badge-pledge-txt">
-              Swap driving for public transit twice a week
-            </div>
-
-            <div class="card-footer">
-              Validating my invisible impact.
-            </div>
-          </div>
+        <div class="fOpt clean" id="f1c" onclick="setFlip(1,'clean')" role="button" tabindex="0">
+          <div class="fIco">🚌</div>
+          <div class="fNm">City Bus</div>
+          <div class="fCo">0.18 kg CO₂</div>
         </div>
       </div>
+      <div class="fSave neu" id="f1S">Select city bus to see your savings ♻️</div>
     </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <p>© 2026 Carbon Pulse. Pair-programmed with Antigravity AI.</p>
+    <div class="fCard G">
+      <div class="fTit">🍽️ Daily Meal Choice</div>
+      <div class="fOpts">
+        <div class="fOpt dirty sel" id="f2d" onclick="setFlip(2,'dirty')" role="button" tabindex="0">
+          <div class="fIco">🍗</div>
+          <div class="fNm">Non-Veg Meal</div>
+          <div class="fCo">2.50 kg CO₂</div>
+        </div>
+        <div class="fOpt clean" id="f2c" onclick="setFlip(2,'clean')" role="button" tabindex="0">
+          <div class="fIco">🥗</div>
+          <div class="fNm">Veg Thali</div>
+          <div class="fCo">0.40 kg CO₂</div>
+        </div>
+      </div>
+      <div class="fSave neu" id="f2S">Switch to veg thali to reduce CO₂ 🌱</div>
     </div>
-  </footer>
 
-  <script src="app.js"></script>
+  </div>
+  <div class="fTot">
+    <span class="fTotL">🧮 Commute + Meal subtotal</span>
+    <span id="fSub">3.70 kg CO₂</span>
+  </div>
+</div>
+</div>
+
+<div class="div"></div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5 — SHARE CARD
+═══════════════════════════════════════ -->
+<div class="S" id="secSh">
+<div class="Si">
+  <h2 class="sT">Share Your Pulse</h2>
+  <p class="sS">Generate a shareable carbon snapshot and inspire your circle to act</p>
+  <div class="shL">
+
+    <div class="shPrev" id="shPrev">
+      <div class="spTag">Carbon Pulse · My Daily Footprint</div>
+      <div class="spHd">My carbon score today:</div>
+      <div id="spN">3.70</div>
+      <span class="spU">kg CO₂</span>
+      <div id="spSt">🌿 Safe Zone</div>
+      <div id="spPl" style="margin-top:10px">Select a pledge below ↘</div>
+    </div>
+
+    <div class="shCtrl">
+      <span class="shLbl">📢 Choose Your Green Pledge</span>
+      <select id="pDrop" onchange="upShare()">
+        <option value="">— Select a pledge —</option>
+        <option value="I pledge to take public transport 3 days a week 🚌">Take public transport 3 days a week 🚌</option>
+        <option value="I pledge to eat one less meat meal every day 🥗">Eat one less meat meal every day 🥗</option>
+        <option value="I pledge to cut AC usage by 2 hours per day ❄️">Cut AC usage by 2 hours per day ❄️</option>
+        <option value="I pledge to limit streaming to 2 hours daily 📱">Limit streaming to 2 hours daily 📱</option>
+        <option value="I pledge to plant 2 trees this month 🌳">Plant 2 trees this month 🌳</option>
+        <option value="I pledge to switch to a renewable energy plan ⚡">Switch to a renewable energy plan ⚡</option>
+      </select>
+      <button id="dlBtn" onclick="dlCard()">📸 Download My Carbon Card</button>
+      <p class="shNote">Saved as a high-resolution PNG<br>Share on social media or print it!</p>
+    </div>
+
+  </div>
+</div>
+</div>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <p class="fLogo">🌍 Carbon Pulse</p>
+  <p>Data sources: <strong>IPCC AR6 (2021)</strong> · <strong>CEEW India Emissions Report</strong> · <strong>IEA World Energy Outlook 2024</strong></p>
+  <p style="margin-top:5px">Built for the Carbon Footprint Awareness Contest · Emission values approximate, for educational purposes</p>
+</footer>
+
+<!-- Hidden canvas for PNG export -->
+<canvas id="expCvs" hidden></canvas>
+
+<!-- Three.js r128 from cdnjs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/* ================================================================
+   CARBON PULSE — All JavaScript
+   ================================================================ */
+
+/* ─────────── ACTIVITY DATA ─────────── */
+const ACTS = [
+  {id:'bike',   ico:'🛵', nm:'Petrol Bike Commute', co2:1.2,  eq:'= driving 7 km in a petrol car'},
+  {id:'bus',    ico:'🚌', nm:'City Bus Ride',        co2:0.18, eq:'= charging your phone 36 times'},
+  {id:'nonveg', ico:'🍗', nm:'Non-Veg Meal',         co2:2.5,  eq:'= burning 1 kg of coal'},
+  {id:'veg',    ico:'🥗', nm:'Veg Thali',            co2:0.4,  eq:'= 8 plastic bags manufactured'},
+  {id:'ac',     ico:'❄️', nm:'AC for 4 Hours',       co2:1.8,  eq:'= burning 3.6 kg of wood fuel'},
+  {id:'stream', ico:'📱', nm:'Streaming (2 hrs)',    co2:0.9,  eq:'= sending 225 emails'},
+  {id:'flight', ico:'✈️', nm:'Domestic Flight',      co2:3.2,  eq:'= 3 days of average food footprint'},
+  {id:'shower', ico:'🚿', nm:'Hot Shower',            co2:0.5,  eq:'= boiling 100 cups of tea'},
+];
+
+/* ─────────── APP STATE ─────────── */
+let onSet = new Set();           // active lifestyle tiles
+let aiN=0, stN=0, emN=0;        // slider values
+let fl1='dirty', fl2='dirty';   // flip states
+let curSt = 'safe';             // current theme state
+
+const F1D=1.2, F1C=0.18, F2D=2.5, F2C=0.40;
+
+/* ─────────── MATH ─────────── */
+const calcTiles = () => [...onSet].reduce((s,id)=>{ const a=ACTS.find(x=>x.id===id); return s+(a?a.co2:0); }, 0);
+const calcDigi  = () => aiN*0.00003 + stN*0.18 + emN*0.004;
+const calcFlips = () => (fl1==='dirty'?F1D:F1C) + (fl2==='dirty'?F2D:F2C);
+const calcTotal = () => Math.max(0, calcTiles()+calcDigi()+calcFlips());
+const getState  = v  => v<5 ? 'safe' : v<=15 ? 'warning' : 'crisis';
+
+/* ─────────── MAIN UPDATE ─────────── */
+function upAll() {
+  const tot = calcTotal();
+  const ns  = getState(tot);
+
+  if (ns !== curSt) {
+    curSt = ns;
+    document.body.className = ns;
+
+    const HH = {safe:'shaping the world', warning:'warming the planet', crisis:'breaking the atmosphere'};
+    const PP = {safe:'🌿 Safe Zone',       warning:'⚠️ Warning Zone',    crisis:'🔴 Planetary Crisis'};
+
+    document.getElementById('hH').textContent   = HH[ns];
+    document.getElementById('pill').textContent = PP[ns];
+    document.getElementById('spSt').textContent = PP[ns];
+
+    eUpState(ns);    // Earth color transition
+    pUpState(ns);    // Particle state
+  }
+
+  /* Numbers */
+  setN('tCO2', tot.toFixed(2));
+  setN('navN', tot.toFixed(2));
+  setN('spN',  tot.toFixed(2));
+
+  /* Meter */
+  document.getElementById('mFill').style.width = Math.min(100,(tot/25)*100)+'%';
+
+  /* Jar */
+  const jp = Math.min(100,(tot/25)*100);
+  document.getElementById('jLiq').style.height = jp+'%';
+  document.getElementById('jPct').textContent  = jp.toFixed(0)+'%';
+  document.getElementById('jVal').textContent  = tot.toFixed(2)+' kg';
+
+  /* Subtotals */
+  document.getElementById('dSub').textContent = calcDigi().toFixed(3)+' kg CO₂';
+  document.getElementById('fSub').textContent = calcFlips().toFixed(2)+' kg CO₂';
+
+  upShare();
+}
+
+function setN(id, v) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = v;
+  el.classList.remove('nPop');
+  void el.offsetWidth;
+  el.classList.add('nPop');
+}
+
+/* ─────────── BUILD ACTIVITY GRID ─────────── */
+function buildGrid() {
+  const g = document.getElementById('aGrid');
+  ACTS.forEach(a => {
+    const c = document.createElement('div');
+    c.className = 'aC'; c.id = 'ac-'+a.id;
+    c.setAttribute('role','button'); c.setAttribute('tabindex','0');
+    c.innerHTML = `<span class="aIco">${a.ico}</span><div class="aNm">${a.nm}</div><div class="aKg">${a.co2.toFixed(2)} kg CO₂</div><div class="aEq">${a.eq}</div><div class="aChk">✓</div>`;
+    const tog = () => {
+      if (onSet.has(a.id)) { onSet.delete(a.id); c.classList.remove('on'); }
+      else                  { onSet.add(a.id);    c.classList.add('on');   }
+      upAll();
+    };
+    c.addEventListener('click', tog);
+    c.addEventListener('keypress', e => { if(e.key==='Enter'||e.key===' ') tog(); });
+    g.appendChild(c);
+  });
+}
+
+/* ─────────── SLIDERS ─────────── */
+function initSliders() {
+  document.getElementById('aiSl').addEventListener('input', function() {
+    aiN = +this.value;
+    const kg = aiN*0.00003;
+    document.getElementById('aiKg').textContent = kg.toFixed(5)+' kg';
+    document.getElementById('aiEq').textContent = !aiN
+      ? 'Slide to reveal your AI footprint'
+      : `${aiN} queries = ~${Math.round(kg/0.005)} phone charge${aiN>1?'s':''} of energy`;
+    upAll();
+  });
+  document.getElementById('stSl').addEventListener('input', function() {
+    stN = +this.value;
+    const kg = stN*0.18;
+    document.getElementById('stKg').textContent = kg.toFixed(3)+' kg';
+    document.getElementById('stEq').textContent = !stN
+      ? 'Slide to reveal your streaming footprint'
+      : `${stN}h streaming = ${Math.round(kg/0.005)} phone charges = ${(kg/0.17).toFixed(1)} km driven`;
+    upAll();
+  });
+  document.getElementById('emSl').addEventListener('input', function() {
+    emN = +this.value;
+    const kg = emN*0.004;
+    document.getElementById('emKg').textContent = kg.toFixed(3)+' kg';
+    document.getElementById('emEq').textContent = !emN
+      ? 'Slide to reveal your email footprint'
+      : `${emN} emails = ${Math.round(kg/0.005)} phone charge${emN>1?'s':''} of electricity`;
+    upAll();
+  });
+}
+
+/* ─────────── FLIP CARDS ─────────── */
+function setFlip(card, mode) {
+  if (card===1) {
+    fl1 = mode;
+    document.getElementById('f1d').classList.toggle('sel', mode==='dirty');
+    document.getElementById('f1c').classList.toggle('sel', mode==='clean');
+    const el = document.getElementById('f1S');
+    if (mode==='clean') {
+      const sv = F1D-F1C;
+      el.className='fSave win';
+      el.textContent=`🌱 Saving ${sv.toFixed(2)} kg CO₂ — that's ${Math.round(sv/0.005)} phone charges worth!`;
+    } else {
+      el.className='fSave neu';
+      el.textContent='Select city bus to see your savings ♻️';
+    }
+  } else {
+    fl2 = mode;
+    document.getElementById('f2d').classList.toggle('sel', mode==='dirty');
+    document.getElementById('f2c').classList.toggle('sel', mode==='clean');
+    const el = document.getElementById('f2S');
+    if (mode==='clean') {
+      const sv = F2D-F2C;
+      el.className='fSave win';
+      el.textContent=`🌱 Saving ${sv.toFixed(2)} kg CO₂ — equivalent to ${Math.round(sv/0.005)} phone charges!`;
+    } else {
+      el.className='fSave neu';
+      el.textContent='Switch to veg thali to reduce CO₂ 🌱';
+    }
+  }
+  upAll();
+}
+/* Keyboard support for flip */
+['f1d','f1c','f2d','f2c'].forEach(id => {
+  document.getElementById(id).addEventListener('keypress', e => {
+    if (e.key==='Enter'||e.key===' ') {
+      const el=document.getElementById(id);
+      el.click && el.click();
+    }
+  });
+});
+
+/* ─────────── SHARE CARD ─────────── */
+function upShare() {
+  const p = document.getElementById('pDrop').value;
+  document.getElementById('spPl').textContent = p ? '📢 '+p : 'Select a pledge below ↘';
+}
+
+/* ─────────── DOWNLOAD CARD (Canvas PNG) ─────────── */
+function dlCard() {
+  const tot   = calcTotal();
+  const state = getState(tot);
+
+  const BG    = {safe:['#e8f5e9','#c8e6c9','#162f18'], warning:['#2e1600','#5a3200','#ffd54f'], crisis:['#1a0000','#3d0000','#ff5252']};
+  const AC    = {safe:'#2d7d32', warning:'#ff8f00', crisis:'#d50000'};
+  const ST    = {safe:'🌿 Safe Zone', warning:'⚠️ Warning Zone', crisis:'🔴 Planetary Crisis'};
+
+  const [bg1,bg2,tc] = BG[state];
+  const ac = AC[state];
+
+  document.fonts.ready.then(() => {
+    const cv = document.getElementById('expCvs');
+    cv.width=900; cv.height=520;
+    const ctx = cv.getContext('2d');
+
+    /* BG gradient */
+    const gr = ctx.createLinearGradient(0,0,900,520);
+    gr.addColorStop(0,bg1); gr.addColorStop(1,bg2);
+    ctx.fillStyle=gr; ctx.fillRect(0,0,900,520);
+
+    /* Decorative circles */
+    ctx.save(); ctx.globalAlpha=.065; ctx.fillStyle=ac;
+    ctx.beginPath(); ctx.arc(770,435,240,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(840,90,80,0,Math.PI*2);   ctx.fill();
+    ctx.restore();
+
+    /* Left accent stripe */
+    ctx.fillStyle=ac; ctx.fillRect(0,0,6,520);
+
+    /* Date label */
+    ctx.font='600 12px "Share Tech Mono", monospace'; ctx.fillStyle=tc; ctx.globalAlpha=.5;
+    ctx.fillText('CARBON PULSE  ·  MY DAILY FOOTPRINT  ·  '+new Date().toLocaleDateString('en-IN'),60,72);
+    ctx.globalAlpha=1;
+
+    /* Big CO₂ number */
+    ctx.font='bold 108px "Share Tech Mono", monospace'; ctx.fillStyle=ac;
+    ctx.fillText(tot.toFixed(2),54,222);
+    ctx.font='600 22px "Outfit", sans-serif'; ctx.fillStyle=tc; ctx.globalAlpha=.72;
+    ctx.fillText('kg CO₂ today',58,257); ctx.globalAlpha=1;
+
+    /* State badge */
+    ctx.font='bold 17px "Outfit", sans-serif'; ctx.fillStyle=ac;
+    ctx.fillText(ST[state],58,307);
+
+    /* Pledge (word-wrapped) */
+    const pledge = document.getElementById('pDrop').value;
+    if (pledge) {
+      ctx.font='italic 15px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle=tc; ctx.globalAlpha=.76;
+      const words=('📢 '+pledge).split(' ');
+      let line='', y=362;
+      for (const w of words) {
+        const t=line+w+' ';
+        if (ctx.measureText(t).width>520 && line) {
+          ctx.fillText(line.trim(),58,y); line=w+' '; y+=22;
+        } else line=t;
+      }
+      ctx.fillText(line.trim(),58,y); ctx.globalAlpha=1;
+    }
+
+    /* Footer */
+    ctx.font='11px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle=tc; ctx.globalAlpha=.32;
+    ctx.fillText('Data: IPCC AR6  ·  CEEW India  ·  IEA 2024',58,494);
+    ctx.globalAlpha=1;
+
+    const a=document.createElement('a');
+    a.download='carbon-pulse-'+Date.now()+'.png';
+    a.href=cv.toDataURL('image/png'); a.click();
+  });
+}
+
+/* ================================================================
+   THREE.JS EARTH — Procedural Vertex Colors + Atmosphere
+   ================================================================ */
+let eScene, eCam, eRend, eMesh, eatmoMesh;
+let eLM=null, eT=1;
+let eCL, eCO, eCA, eTL, eTO, eTA;
+
+/* Earth color table per state */
+const EC = {
+  safe:    {land:[.16,.57,.16], ocean:[.07,.27,.74], atmo:[.22,.62,.94]},
+  warning: {land:[.73,.37,.05], ocean:[.43,.21,.07], atmo:[.92,.54,.09]},
+  crisis:  {land:[.57,.04,.04], ocean:[.27,.01,.01], atmo:[.83,.04,.04]},
+};
+
+function lV(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+
+/* Multi-frequency land mask — produces continent-like patterns */
+function isLand(nx,ny,nz) {
+  const lat = Math.asin(Math.max(-1,Math.min(1,ny)));
+  const lon = Math.atan2(nz,nx);
+  if (Math.abs(lat) > 1.28) return true;            // polar caps
+  let v = 0;
+  v +=      Math.sin(lat*4.8+.9) * Math.cos(lon*2.1+1.2);
+  v += .55 * Math.sin(lat*9.0-1.1) * Math.cos(lon*5.3+.45);
+  v += .35 * Math.sin(lat*6.5+2.3) * Math.sin(lon*4.1-.65);
+  v += .22 * Math.cos(lat*12.0-.4)  * Math.cos(lon*7.8+1.95);
+  v += .12 * Math.sin(lat*16.0+.7)  * Math.cos(lon*11.0-.5);
+  return v > .36;
+}
+
+function initEarth() {
+  if (typeof THREE==='undefined') return;
+  const box = document.getElementById('earthBox'); if (!box) return;
+
+  eScene = new THREE.Scene();
+  eCam   = new THREE.PerspectiveCamera(44,1,.1,100);
+  eCam.position.set(0,0,5.2);
+
+  eRend = new THREE.WebGLRenderer({alpha:true, antialias:true});
+  eRend.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  eRend.setSize(510,510);
+  box.appendChild(eRend.domElement);
+
+  /* Lights */
+  eScene.add(new THREE.AmbientLight(0xffffff,.46));
+  const sun = new THREE.DirectionalLight(0xfff8e4,1.35);
+  sun.position.set(4,2,4); eScene.add(sun);
+  const rim = new THREE.DirectionalLight(0x4488ff,.22);
+  rim.position.set(-3,-1,-2); eScene.add(rim);
+
+  /* Earth sphere — high segment count for smooth land detail */
+  const geo = new THREE.SphereGeometry(2, 56, 44);
+  const ni  = geo.toNonIndexed();                  // non-indexed for per-vertex colors
+  const pos = ni.attributes.position.array;
+  const nv  = pos.length/3;
+  const ca  = new Float32Array(nv*3);
+  eLM       = new Array(nv);
+
+  const iL=EC.safe.land, iO=EC.safe.ocean;
+  for (let i=0; i<nv; i++) {
+    const x=pos[i*3], y=pos[i*3+1], z=pos[i*3+2];
+    const r=Math.sqrt(x*x+y*y+z*z)||1;
+    const l=isLand(x/r,y/r,z/r);
+    eLM[i]=l;
+    const c=l?iL:iO; ca[i*3]=c[0]; ca[i*3+1]=c[1]; ca[i*3+2]=c[2];
+  }
+  ni.setAttribute('color', new THREE.BufferAttribute(ca,3));
+
+  const mat = new THREE.MeshPhongMaterial({
+    vertexColors:true, shininess:30, specular:new THREE.Color(.12,.16,.32)
+  });
+  eMesh = new THREE.Mesh(ni,mat); eScene.add(eMesh);
+
+  /* Atmosphere shell */
+  const aG = new THREE.SphereGeometry(2.14,32,24);
+  const aM = new THREE.MeshPhongMaterial({
+    color:new THREE.Color(...EC.safe.atmo), transparent:true, opacity:.14,
+    side:THREE.FrontSide, blending:THREE.AdditiveBlending, depthWrite:false
+  });
+  eatmoMesh = new THREE.Mesh(aG,aM); eScene.add(eatmoMesh);
+
+  /* Init lerp state */
+  eCL=[...EC.safe.land]; eCO=[...EC.safe.ocean]; eCA=[...EC.safe.atmo];
+  eTL=[...EC.safe.land]; eTO=[...EC.safe.ocean]; eTA=[...EC.safe.atmo];
+
+  animEarth();
+}
+
+function eUpState(s) {
+  if (!eMesh) return;
+  eCL=[...eTL]; eCO=[...eTO]; eCA=[...eTA];
+  eTL=[...EC[s].land]; eTO=[...EC[s].ocean]; eTA=[...EC[s].atmo];
+  eT=0;
+}
+
+function animEarth() {
+  requestAnimationFrame(animEarth);
+  if (!eMesh) return;
+
+  eMesh.rotation.y     += .0018;
+  eatmoMesh.rotation.y += .0009;
+
+  /* Smooth lerp vertex colors over ~2 seconds (120 frames @ 60fps) */
+  if (eT < 1) {
+    eT = Math.min(1, eT + 1/120);
+    const e  = 1-Math.pow(1-eT,3);       // ease-out cubic
+    const cL = lV(eCL,eTL,e);
+    const cO = lV(eCO,eTO,e);
+    const cA = lV(eCA,eTA,e);
+
+    const arr = eMesh.geometry.attributes.color.array;
+    const n   = arr.length/3;
+    for (let i=0; i<n; i++) {
+      const c=eLM[i]?cL:cO; arr[i*3]=c[0]; arr[i*3+1]=c[1]; arr[i*3+2]=c[2];
+    }
+    eMesh.geometry.attributes.color.needsUpdate=true;
+    eatmoMesh.material.color.setRGB(cA[0],cA[1],cA[2]);
+  }
+
+  eRend.render(eScene,eCam);
+}
+
+/* ================================================================
+   ANTIGRAVITY PARTICLE SYSTEM
+   ================================================================ */
+const pCvs = document.getElementById('pCvs');
+const pCtx = pCvs.getContext('2d');
+let pSt='safe', pArr=[];
+
+const PCFG = {
+  safe:    {n:22, sMin:.30, sMax:.92},
+  warning: {n:45, sMin:.92, sMax:2.10},
+  crisis:  {n:75, sMin:2.2, sMax:4.60},
+};
+
+function rCvs() { pCvs.width=window.innerWidth; pCvs.height=window.innerHeight; }
+
+function mkP(s, iy) {
+  const c=PCFG[s]; const vy=c.sMin+Math.random()*(c.sMax-c.sMin);
+  return {
+    x:  Math.random()*pCvs.width,
+    y:  iy!==undefined ? iy : pCvs.height+Math.random()*200,
+    vy, vx: (Math.random()-.5)*.45,
+    sz: 5+Math.random()*15,
+    wob: Math.random()*Math.PI*2,
+    wS:  .026+Math.random()*.03,
+    rot: Math.random()*Math.PI*2,
+    rS:  (Math.random()-.5)*.04,
+    op:  .56+Math.random()*.44,
+    type:s
+  };
+}
+
+function initP() {
+  rCvs(); pArr=[];
+  const c=PCFG[pSt];
+  for (let i=0; i<c.n; i++) {
+    const p=mkP(pSt); p.y=Math.random()*pCvs.height; pArr.push(p);
+  }
+}
+
+function pUpState(ns) {
+  pSt=ns; const t=PCFG[ns].n;
+  pArr.forEach(p => {
+    p.type=ns;
+    const c=PCFG[ns]; p.vy=c.sMin+Math.random()*(c.sMax-c.sMin);
+  });
+  while (pArr.length<t) pArr.push(mkP(ns));
+  while (pArr.length>t) pArr.splice(0,1);
+}
+
+/* ── Leaf: organic bezier shape with central + side veins ── */
+function drawLeaf(ctx,x,y,sz,rot,op) {
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+  ctx.globalAlpha=op*.72; ctx.fillStyle='#2c6b2c'; ctx.strokeStyle='#1a4a1a'; ctx.lineWidth=.65;
+  ctx.beginPath();
+  ctx.moveTo(0,-sz*.5);
+  ctx.bezierCurveTo( sz*.44,-sz*.30, sz*.44, sz*.30, 0, sz*.50);
+  ctx.bezierCurveTo(-sz*.44, sz*.30,-sz*.44,-sz*.30, 0,-sz*.50);
+  ctx.fill(); ctx.stroke();
+  /* central vein */
+  ctx.strokeStyle='#1a4a1a'; ctx.lineWidth=.9;
+  ctx.beginPath(); ctx.moveTo(0,-sz*.48); ctx.lineTo(0,sz*.48); ctx.stroke();
+  /* side veins */
+  ctx.lineWidth=.5;
+  ctx.beginPath(); ctx.moveTo(0,-sz*.08); ctx.lineTo( sz*.28, sz*.12); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, sz*.08); ctx.lineTo(-sz*.28, sz*.22); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,-sz*.26); ctx.lineTo( sz*.32,-sz*.08); ctx.stroke();
+  ctx.restore();
+}
+
+/* ── Ember: radial gradient glow, rising like heat haze ── */
+function drawEmber(ctx,x,y,sz,op) {
+  ctx.save();
+  const g=ctx.createRadialGradient(x,y,0,x,y,sz);
+  g.addColorStop(0,  `rgba(255,215,65,${op})`);
+  g.addColorStop(.4, `rgba(255,120,0,${op*.8})`);
+  g.addColorStop(1,  'rgba(255,50,0,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,sz,0,Math.PI*2); ctx.fill();
+  ctx.globalAlpha=op*.9; ctx.fillStyle='#fff3cc';
+  ctx.beginPath(); ctx.arc(x,y,sz*.22,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+/* ── Spark: sharp neon cross with glow blur ── */
+function drawSpark(ctx,x,y,sz,rot,op) {
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+  ctx.globalAlpha=op; ctx.shadowColor='#ff1100'; ctx.shadowBlur=22;
+  ctx.fillStyle='#ff3322';
+  const s=sz*.28, l=sz;
+  ctx.fillRect(-s,-l,s*2,l*2);
+  ctx.fillRect(-l,-s,l*2,s*2);
+  ctx.shadowBlur=8; ctx.fillStyle='#ffaa99';
+  ctx.beginPath(); ctx.arc(0,0,sz*.2,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function animP() {
+  requestAnimationFrame(animP);
+  pCtx.clearRect(0,0,pCvs.width,pCvs.height);
+
+  for (const p of pArr) {
+    /* Antigravity: always float up */
+    p.y   -= p.vy;
+    p.wob += p.wS;
+    p.rot += p.rS;
+    const wA = pSt==='safe' ? .68 : .22;
+    p.x += p.vx + Math.sin(p.wob)*wA;
+
+    /* Wrap when off-screen */
+    if (p.y<-70 || p.x<-90 || p.x>pCvs.width+90) {
+      p.x=Math.random()*pCvs.width; p.y=pCvs.height+18; p.wob=Math.random()*Math.PI*2;
+    }
+
+    switch (p.type) {
+      case 'safe':    drawLeaf (pCtx,p.x,p.y,p.sz,      p.rot,p.op); break;
+      case 'warning': drawEmber(pCtx,p.x,p.y,p.sz*.88,       p.op); break;
+      case 'crisis':  drawSpark(pCtx,p.x,p.y,p.sz*.55,p.rot,p.op); break;
+    }
+  }
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  buildGrid();
+  initSliders();
+  rCvs(); initP(); animP();
+  initEarth();
+  upAll();         // sets correct initial state (3.70 kg from flip defaults)
+});
+
+window.addEventListener('resize', () => {
+  rCvs();
+  if (eRend) {
+    const bx = document.getElementById('earthBox');
+    const w  = Math.min(510, bx.offsetWidth);
+    eRend.setSize(w,w);
+    eCam.updateProjectionMatrix();
+  }
+});
+</script>
 </body>
 </html>
